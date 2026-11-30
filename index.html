@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Golden Dog - Discover luxury signature perfumes and exotic fragrances crafted for elegance. Shop online securely.">
+    <title>Golden Dog | Luxury Perfumes & Fragrances</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Golden Dog</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Unleash Your Signature Scent</h1>
+        <p>Explore exclusive luxury perfumes curated by Golden Dog.</p>
+        <a href="products.html" class="btn-primary">Shop Collection</a>
+    </section>
+
+    <!-- Featured Products Section -->
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 40px;">Featured Fragrances</h2>
+        <div class="product-grid" id="featured-products">
+            <!-- Dynamically populated or static fallback -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Golden Essence">
+                <h3>Golden Essence</h3>
+                <p>Notes of amber, vanilla, and subtle florals.</p>
+                <div class="price">$120.00</div>
+                <button class="btn-primary" onclick="checkoutXendit('Golden Essence', 120)">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="container" style="background: #fff; padding: 40px; border-radius: 8px;">
+        <h2 style="text-align: center; margin-bottom: 20px;">What Our Customers Say</h2>
+        <blockquote style="text-align: center; font-style: italic; color: #555;">
+            "Golden Dog's Golden Essence is hands down the longest-lasting scent I've ever owned. Absolutely love it!" 
+            <br><strong style="color: var(--text-main);">- Sarah M.</strong>
+        </blockquote>
+    </div>
+
+    <!-- AI Chatbot Feature -->
+    <div id="chat-widget">
+        <button id="chat-toggle" onclick="toggleChat()">💬 Ask AI Assistant</button>
+        <div id="chat-box">
+            <div id="chat-header">
+                <span>Golden Dog Assistant</span>
+                <span style="cursor: pointer;" onclick="toggleChat()">✕</span>
+            </div>
+            <div id="chat-body">
+                <div><strong>AI:</strong> Hello! Looking for a specific perfume note or recommendation today?</div>
+            </div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatEnter(event)">
+                <button onclick="sendChatMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Golden Dog Perfumes. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
