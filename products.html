@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,24 +22,35 @@
         </div>
     </header>
 
-    <div class="container">
+    <main class="container">
         <h2 style="text-align: center; margin-bottom: 40px;">Our Perfume Catalog</h2>
         <div class="product-grid" id="product-list">
-            <!-- Rendered from database or static list -->
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80" alt="Golden Essence">
                 <h3>Golden Essence</h3>
                 <p>Notes of amber, vanilla, and subtle florals.</p>
-                <div class="price">PHP120.00</div>
-                <button class="btn-primary" onclick="checkoutXendit('Golden Essence', 120)">Buy Now</button>
+                <div class="price">₱120.00</div>
+                <button class="btn-primary" onclick="openGCashModal('Golden Essence', 120)">Pay via GCash QR</button>
             </div>
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80" alt="Midnight Bark">
                 <h3>Midnight Bark</h3>
                 <p>Deep woody and smoky leather notes.</p>
-                <div class="price">PHP145.00</div>
-                <button class="btn-primary" onclick="checkoutXendit('Midnight Bark', 145)">Buy Now</button>
+                <div class="price">₱145.00</div>
+                <button class="btn-primary" onclick="openGCashModal('Midnight Bark', 145)">Pay via GCash QR</button>
             </div>
+        </div>
+    </main>
+
+    <!-- GCash QR Modal -->
+    <div id="gcash-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeGCashModal()">&times;</span>
+            <h3>Scan to Pay via GCash</h3>
+            <p id="modal-product-info"></p>
+            <!-- Replace with your actual GCash QR code image path -->
+            <img src="gcash-qr-sample.png" alt="GCash QR Code" style="max-width: 200px; display: block; margin: 20px auto;">
+            <p style="font-size: 0.9rem; color: #666;">Scan this QR code using your GCash app, complete the transfer, and send your receipt to confirm your order.</p>
         </div>
     </div>
 
