@@ -1,3 +1,4 @@
+
 // Toggle Chatbot UI
 function toggleChat() {
     const chatBox = document.getElementById('chat-box');
@@ -22,9 +23,11 @@ function sendChatMessage() {
         const lower = messageText.toLowerCase();
         
         if (lower.includes('price') || lower.includes('cost')) {
-            reply = "Our perfumes range from $120 to $145 depending on the blend.";
+            reply = "Our perfumes range from ₱120.00 to ₱145.00 depending on the blend.";
+        } else if (lower.includes('gcash') || lower.includes('payment') || lower.includes('pay')) {
+            reply = "We accept online payments via Xendit as well as direct GCash QR transfers!";
         } else if (lower.includes('shipping') || lower.includes('deliver')) {
-            reply = "We offer fast and secure worldwide shipping!";
+            reply = "We offer fast and secure shipping across the Philippines!";
         } else if (lower.includes('hello') || lower.includes('hi')) {
             reply = "Hello there! Welcome to Golden Dog. How can I assist your fragrance journey?";
         }
@@ -42,9 +45,30 @@ function handleChatEnter(e) {
 
 // Xendit Secure Payment Integration Gateway Trigger
 function checkoutXendit(productName, price) {
-    alert(`Redirecting to secure Xendit payment gateway for: ${productName} ($${price})...`);
+    alert(`Redirecting to secure Xendit payment gateway for: ${productName} (₱${price.toFixed(2)})...`);
     // In production, call your serverless backend endpoint to generate a Xendit Invoice URL
     // window.location.href = response.invoice_url;
+}
+
+// GCash QR Modal Controls
+function openGCashModal(productName, price) {
+    const modal = document.getElementById('gcash-modal');
+    const productInfo = document.getElementById('modal-product-info');
+    
+    productInfo.innerHTML = `Item: <strong>${productName}</strong><br>Amount Due: <strong>₱${price.toFixed(2)}</strong>`;
+    modal.style.display = 'block';
+}
+
+function closeGCashModal() {
+    const modal = document.getElementById('gcash-modal');
+    modal.style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('gcash-modal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
 }
 
 // Handle Contact Form Submission
